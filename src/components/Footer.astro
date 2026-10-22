@@ -1,9 +1,22 @@
 ---
+import { Image } from 'astro:assets';
+import paraguas from '../assets/paraguas.png';
+
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <img class="footer-logo" src="/logo-completo.svg" alt="The Boys - think brave!" width="220" height="240" />
+  <div class="footer-top">
+    <img class="footer-logo" src="/logo-completo.svg" alt="The Boys - think brave!" width="220" height="240" />
+    <Image
+      class="footer-umbrella"
+      src={paraguas}
+      alt=""
+      width={360}
+      aria-hidden="true"
+      loading="lazy"
+    />
+  </div>
   <div class="footer-meta">
     <p>&copy; {year} Marketing y Publicidad Moob SpA y Locos Chile SpA - The Boys</p>
     <a href="/privacidad/">Privacidad y Cookies</a>
@@ -14,11 +27,31 @@ const year = new Date().getFullYear();
   .site-footer {
     padding: var(--space-6) 6vw var(--space-8);
     border-top: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+  .footer-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
   }
   .footer-logo {
     height: 140px;
     width: auto;
-    margin-bottom: var(--space-4);
+  }
+  .footer-umbrella {
+    height: 180px;
+    width: auto;
+    flex: none;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  @media (min-width: 900px) {
+    .footer-umbrella {
+      height: 240px;
+      margin-right: 6vw;
+    }
   }
   .footer-meta {
     display: flex;
@@ -39,3 +72,31 @@ const year = new Date().getFullYear();
     color: var(--paper);
   }
 </style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  const umbrella = document.querySelector<HTMLElement>('.footer-umbrella');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (umbrella && !reduceMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+    // Scrub: sube desde abajo con opacidad 0 -> 1 al bajar; al subir hace lo inverso.
+    gsap.fromTo(
+      umbrella,
+      { y: 120, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.site-footer',
+          start: 'top 100%',
+          end: 'top 45%',
+          scrub: 0.6,
+        },
+      }
+    );
+  }
+</script>
