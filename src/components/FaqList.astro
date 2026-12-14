@@ -1,0 +1,51 @@
+---
+import type { Faq } from '../data/servicios';
+interface Props {
+  faqs: Faq[];
+  titulo?: string;
+}
+const { faqs, titulo = 'Preguntas frecuentes' } = Astro.props;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+{
+  faqs.length > 0 && (
+    <section class="faq-block prose">
+      <h2>{titulo}</h2>
+      {faqs.map((f) => (
+        <details class="faq-item">
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
+    </section>
+  )
+}
+
+<style>
+  .faq-item {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: var(--space-3) 0;
+  }
+  .faq-item:last-of-type {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--paper);
+  }
+  .faq-item p {
+    margin-top: var(--space-1);
+  }
+</style>

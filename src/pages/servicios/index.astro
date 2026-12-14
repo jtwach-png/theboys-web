@@ -1,0 +1,94 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Revisar from '../../components/Revisar.astro';
+import { servicios } from '../../data/servicios';
+
+const site = 'https://theboys.cl';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Servicios de The Boys',
+  itemListElement: servicios.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: `${site}/servicios/${s.slug}/`,
+    name: s.titulo,
+  })),
+};
+---
+
+<PageLayout
+  title="Servicios de agencia de publicidad en Santiago | The Boys"
+  description="Creatividad, estrategia, neurociencia aplicada con Brave Lab, branding, medios, experiencia, desarrollo digital y employer branding. Los servicios de The Boys en Chile y Latinoamérica."
+  breadcrumbs={[{ label: 'Servicios', href: '/servicios/' }]}
+>
+  <p class="page-kicker">Servicios</p>
+  <h1>Servicios de agencia de publicidad</h1>
+  <p class="lead">
+    Somos una agencia de publicidad creativa en Santiago de Chile con un laboratorio propio de neurociencia aplicada.
+    Estos son los servicios con los que acompañamos a marcas de Chile y Latinoamérica.
+  </p>
+  <Revisar notas={[{ quien: 'Ambos', texto: 'Revisar los nombres de cada servicio en español. En el home se mantienen los nombres en inglés (Creativity, Business Strategy, etc.); en estas páginas el título usa la búsqueda en español.' }]} />
+  <ul class="servicios-grid">
+    {
+      servicios.map((s) => (
+        <li class:list={['servicio-card', { featured: s.featured }]}>
+          <a href={`/servicios/${s.slug}/`}>
+            <span class="servicio-nombre">{s.nombre}</span>
+            <span class="servicio-titulo">{s.titulo}</span>
+            <span class="servicio-desc">{s.resumen}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
+</PageLayout>
+
+<style>
+  .servicios-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .servicio-card a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    height: 100%;
+    padding: var(--space-4);
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+  .servicio-card a:hover {
+    background: #161616;
+  }
+  .servicio-card.featured a {
+    background: #14101c;
+  }
+  .servicio-nombre {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: rgba(250, 250, 250, 0.5);
+  }
+  .servicio-card.featured .servicio-nombre {
+    color: var(--lila);
+  }
+  .servicio-titulo {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: 22px;
+    line-height: 1.15;
+  }
+  .servicio-desc {
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(250, 250, 250, 0.65);
+  }
+</style>

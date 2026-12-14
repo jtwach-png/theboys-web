@@ -1,0 +1,57 @@
+---
+// Nota visible solo en la versión de revisión (preview). En producción no se renderiza nada.
+import { SHOW_REVIEW } from '../data/revision';
+import type { Nota } from '../data/revision';
+
+interface Props {
+  notas?: Nota[];
+  titulo?: string;
+}
+const { notas = [], titulo = 'Revisar antes de publicar' } = Astro.props;
+const hasSlot = Astro.slots.has('default');
+---
+
+{
+  SHOW_REVIEW && (notas.length > 0 || hasSlot) && (
+    <aside class="revisar" role="note">
+      <p class="revisar-titulo">{titulo}</p>
+      {notas.length > 0 && (
+        <ul>
+          {notas.map((n) => (
+            <li>
+              <strong>{n.quien}:</strong> {n.texto}
+            </li>
+          ))}
+        </ul>
+      )}
+      <slot />
+    </aside>
+  )
+}
+
+<style>
+  .revisar {
+    border: 2px dashed #ffb020;
+    background: rgba(255, 176, 32, 0.08);
+    color: #ffd27a;
+    border-radius: var(--radius-btn);
+    padding: var(--space-2) var(--space-3);
+    margin: var(--space-3) 0;
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 760px;
+  }
+  .revisar-titulo {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 12px;
+    margin-bottom: var(--space-1);
+  }
+  .revisar ul {
+    padding-left: var(--space-3);
+  }
+  .revisar strong {
+    color: #ffb020;
+  }
+</style>

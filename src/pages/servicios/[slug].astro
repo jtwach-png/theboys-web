@@ -1,0 +1,113 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Revisar from '../../components/Revisar.astro';
+import Secciones from '../../components/Secciones.astro';
+import FaqList from '../../components/FaqList.astro';
+import { servicios } from '../../data/servicios';
+import type { Servicio } from '../../data/servicios';
+import { casos } from '../../data/casos';
+import { articulos } from '../../data/articulos';
+
+export function getStaticPaths() {
+  return servicios.map((s) => ({ params: { slug: s.slug }, props: { servicio: s } }));
+}
+
+const { servicio } = Astro.props as { servicio: Servicio };
+const url = new URL(`/servicios/${servicio.slug}/`, Astro.site ?? 'https://theboys.cl').href;
+const casosRel = casos.filter((c) => c.servicios.includes(servicio.slug));
+const articulosRel = articulos.filter((a) => a.relacionados.includes(servicio.slug));
+const otros = servicios.filter((s) => s.slug !== servicio.slug);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: servicio.titulo,
+  serviceType: servicio.nombre,
+  description: servicio.description,
+  url,
+  provider: { '@id': 'https://theboys.cl/#organization' },
+  areaServed: ['CL', 'AR', 'PE', 'CO', 'MX'],
+};
+---
+
+<PageLayout
+  title={servicio.seoTitle}
+  description={servicio.description}
+  breadcrumbs={[
+    { label: 'Servicios', href: '/servicios/' },
+    { label: servicio.nombre, href: `/servicios/${servicio.slug}/` },
+  ]}
+  whatsappText={servicio.whatsapp}
+>
+  <p class="page-kicker">{servicio.nombre}</p>
+  <h1>{servicio.titulo}</h1>
+  <p class="lead">{servicio.intro}</p>
+  <Revisar notas={servicio.revisar} />
+
+  <Secciones secciones={servicio.secciones} />
+
+  {
+    servicio.slug === 'neurociencia-aplicada' && (
+      <p class="externo">
+        <a href="https://brave-lab.com" target="_blank" rel="noopener">Conoce todos los estudios de Brave Lab en brave-lab.com</a>
+      </p>
+    )
+  }
+
+  {
+    casosRel.length > 0 && (
+      <section class="prose relacionados">
+        <h2>Casos relacionados</h2>
+        <ul>
+          {casosRel.map((c) => (
+            <li>
+              <a href={`/casos/${c.slug}/`}>{c.cliente}</a> · {c.industria}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <FaqList faqs={servicio.faqs} />
+
+  {
+    articulosRel.length > 0 && (
+      <section class="prose relacionados">
+        <h2>Para leer</h2>
+        <ul>
+          {articulosRel.map((a) => (
+            <li>
+              <a href={`/blog/${a.slug}/`}>{a.titulo}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <nav class="prose otros" aria-label="Otros servicios">
+    <h2>Otros servicios</h2>
+    <ul>
+      {
+        otros.map((s) => (
+          <li>
+            <a href={`/servicios/${s.slug}/`}>{s.titulo}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
+</PageLayout>
+
+<style>
+  .externo {
+    margin-top: var(--space-4);
+    font-weight: 600;
+  }
+  .externo a {
+    color: var(--lila);
+  }
+</style>

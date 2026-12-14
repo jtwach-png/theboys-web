@@ -1,0 +1,60 @@
+---
+import type { Crumb } from '../utils/types';
+interface Props {
+  items: Crumb[];
+}
+const { items } = Astro.props;
+const site = Astro.site ?? new URL('https://theboys.cl');
+const all: Crumb[] = [{ label: 'Inicio', href: '/' }, ...items];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: all.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    item: new URL(c.href, site).href,
+  })),
+};
+---
+
+<nav class="breadcrumbs" aria-label="Migas de pan">
+  <ol>
+    {
+      all.map((c, i) => (
+        <li>
+          {i < all.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
+
+<style>
+  .breadcrumbs {
+    padding: var(--space-3) 6vw 0;
+    font-size: 13px;
+  }
+  .breadcrumbs ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+  .breadcrumbs li:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--space-1);
+    color: rgba(250, 250, 250, 0.35);
+  }
+  .breadcrumbs a {
+    color: rgba(250, 250, 250, 0.6);
+    text-decoration: none;
+  }
+  .breadcrumbs a:hover {
+    color: var(--lime);
+  }
+  .breadcrumbs [aria-current] {
+    color: var(--paper);
+  }
+</style>

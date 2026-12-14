@@ -2,23 +2,41 @@
 import '../styles/global.css';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import CookieNotice from '../components/CookieNotice.astro';
+import { getImage } from 'astro:assets';
+import ogSrc from '../assets/video-reel-poster.jpg';
+import { SHOW_REVIEW } from '../data/revision';
 
 interface Props {
   title: string;
   description: string;
+  ogType?: 'website' | 'article';
 }
 
-const { title, description } = Astro.props;
+const { title, description, ogType = 'website' } = Astro.props;
+
+const ogImage = await getImage({ src: ogSrc, width: 1200, height: 675, format: 'jpg' });
+const ogImageUrl = new URL(ogImage.src, Astro.site ?? Astro.url).href;
 
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
+  '@id': 'https://theboys.cl/#organization',
   name: 'The Boys',
   legalName: 'Marketing y Publicidad Moob SpA y Locos Chile SpA',
   url: 'https://theboys.cl',
   logo: 'https://theboys.cl/logo-completo.svg',
   slogan: 'think brave!',
   description,
+  image: ogImageUrl,
+  telephone: '+56982190769',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Avenida Apoquindo 6550, oficina 205',
+    addressLocality: 'Las Condes',
+    addressRegion: 'Región Metropolitana',
+    addressCountry: 'CL',
+  },
+  sameAs: ['https://www.linkedin.com/company/theboyscl/'],
   areaServed: ['CL', 'AR', 'PE', 'CO', 'MX'],
   founder: [
     {
@@ -44,6 +62,7 @@ const orgSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
     <link rel="canonical" href={Astro.url} />
+    {SHOW_REVIEW && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -59,13 +78,20 @@ const orgSchema = {
         href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap"
       />
     </noscript>
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={Astro.url} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:site_name" content="The Boys" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:image:alt" content="The Boys, agencia de publicidad creativa" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} is:inline />
     <title>{title}</title>
   </head>

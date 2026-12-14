@@ -1,6 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import paraguas from '../assets/paraguas.png';
+import { servicios } from '../data/servicios';
+import { hayCasos } from '../data/casos';
+import { articulos } from '../data/articulos';
 
 const year = new Date().getFullYear();
 ---
@@ -17,6 +20,25 @@ const year = new Date().getFullYear();
       loading="lazy"
     />
   </div>
+  <nav class="footer-nav" aria-label="Mapa del sitio">
+    <div>
+      <p class="footer-nav-title"><a href="/servicios/">Servicios</a></p>
+      <ul>
+        {servicios.map((s) => <li><a href={`/servicios/${s.slug}/`}>{s.titulo}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <p class="footer-nav-title">The Boys</p>
+      <ul>
+        {hayCasos && <li><a href="/casos/">Casos</a></li>}
+        <li><a href="/nosotros/">Nosotros</a></li>
+        {articulos.length > 0 && <li><a href="/blog/">Guías</a></li>}
+        <li><a href="/contacto/">Contacto</a></li>
+        <li><a href="https://brave-lab.com" target="_blank" rel="noopener">Brave Lab</a></li>
+        <li><a href="https://www.linkedin.com/company/theboyscl/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </nav>
   <div class="footer-meta">
     <p>&copy; {year} Marketing y Publicidad Moob SpA y Locos Chile SpA - The Boys</p>
     <a href="/privacidad/">Privacidad y Cookies</a>
@@ -52,6 +74,34 @@ const year = new Date().getFullYear();
       height: 240px;
       margin-right: 6vw;
     }
+  }
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    margin-bottom: var(--space-5);
+  }
+  .footer-nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .footer-nav-title {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 12px;
+    margin-bottom: var(--space-1);
+    color: rgba(250, 250, 250, 0.5);
+  }
+  .footer-nav a {
+    color: rgba(250, 250, 250, 0.7);
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .footer-nav a:hover {
+    color: var(--lime);
   }
   .footer-meta {
     display: flex;

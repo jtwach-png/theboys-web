@@ -1,0 +1,132 @@
+---
+// Plantilla de páginas internas: encabezado, migas de pan, contenido, llamado a WhatsApp y pie.
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import type { Crumb } from '../utils/types';
+
+interface Props {
+  title: string;
+  description: string;
+  breadcrumbs: Crumb[];
+  ogType?: 'website' | 'article';
+  ctaText?: string;
+  whatsappText?: string;
+}
+
+const {
+  title,
+  description,
+  breadcrumbs,
+  ogType,
+  ctaText = '¿Lo conversamos con un café?',
+  whatsappText = 'Hola The Boys, vengo desde su sitio web y quiero conversar sobre un proyecto.',
+} = Astro.props;
+const waHref = `https://wa.me/56982190769?text=${encodeURIComponent(whatsappText)}`;
+---
+
+<BaseLayout title={title} description={description} ogType={ogType}>
+  <Header />
+  <Breadcrumbs items={breadcrumbs} />
+  <main class="page">
+    <slot />
+    <section class="page-cta">
+      <p class="page-cta-text">{ctaText}</p>
+      <a class="page-cta-btn" href={waHref} target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .page {
+    padding: var(--space-4) 6vw var(--space-10);
+  }
+  .page :global(.page-kicker) {
+    font-size: 13px;
+    color: rgba(250, 250, 250, 0.5);
+    margin-bottom: var(--space-2);
+  }
+  .page :global(h1) {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.05;
+    font-weight: 400;
+    color: var(--paper);
+    margin-bottom: var(--space-4);
+    max-width: 18ch;
+  }
+  .page :global(.lead) {
+    font-size: clamp(17px, 2vw, 20px);
+    line-height: 1.6;
+    color: rgba(250, 250, 250, 0.85);
+    max-width: 760px;
+    margin-bottom: var(--space-6);
+  }
+  .page :global(.prose) {
+    max-width: 760px;
+  }
+  .page :global(.prose h2) {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 400;
+    font-size: clamp(24px, 3.4vw, 34px);
+    line-height: 1.15;
+    margin: var(--space-6) 0 var(--space-2);
+    color: var(--paper);
+  }
+  .page :global(.prose h3) {
+    font-size: 18px;
+    font-weight: 600;
+    margin: var(--space-4) 0 var(--space-1);
+  }
+  .page :global(.prose p),
+  .page :global(.prose li) {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(250, 250, 250, 0.78);
+  }
+  .page :global(.prose p + p) {
+    margin-top: var(--space-2);
+  }
+  .page :global(.prose ul),
+  .page :global(.prose ol) {
+    padding-left: var(--space-3);
+    margin: var(--space-2) 0;
+  }
+  .page :global(.prose a),
+  .page :global(.lead a) {
+    color: var(--lime);
+  }
+  .page-cta {
+    margin-top: var(--space-10);
+    padding: var(--space-6);
+    border-radius: var(--radius-btn);
+    background: var(--lime);
+    color: var(--ink);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    max-width: 960px;
+  }
+  .page-cta-text {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: clamp(22px, 3vw, 32px);
+  }
+  .page-cta-btn {
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 0.03em;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-btn);
+  }
+</style>

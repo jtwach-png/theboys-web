@@ -1,0 +1,69 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Revisar from '../../components/Revisar.astro';
+import Secciones from '../../components/Secciones.astro';
+import FaqList from '../../components/FaqList.astro';
+import { articulos } from '../../data/articulos';
+import type { Articulo } from '../../data/articulos';
+import { servicioBySlug } from '../../data/servicios';
+
+export function getStaticPaths() {
+  return articulos.map((a) => ({ params: { slug: a.slug }, props: { articulo: a } }));
+}
+
+const { articulo } = Astro.props as { articulo: Articulo };
+const url = new URL(`/blog/${articulo.slug}/`, Astro.site ?? 'https://theboys.cl').href;
+const rel = articulo.relacionados.map((s) => servicioBySlug(s)).filter(Boolean);
+const fecha = new Date(`${articulo.fecha}T12:00:00`).toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: articulo.titulo,
+  description: articulo.description,
+  datePublished: articulo.fecha,
+  dateModified: articulo.fecha,
+  inLanguage: 'es-CL',
+  mainEntityOfPage: url,
+  author: { '@type': 'Organization', name: articulo.autor, url: 'https://theboys.cl' },
+  publisher: { '@id': 'https://theboys.cl/#organization' },
+};
+---
+
+<PageLayout
+  title={articulo.seoTitle}
+  description={articulo.description}
+  ogType="article"
+  breadcrumbs={[
+    { label: 'Guías', href: '/blog/' },
+    { label: articulo.titulo, href: `/blog/${articulo.slug}/` },
+  ]}
+>
+  <p class="page-kicker">{fecha} · {articulo.autor}</p>
+  <h1 class="articulo-h1">{articulo.titulo}</h1>
+  <p class="lead">{articulo.intro}</p>
+  <Revisar notas={articulo.revisar} />
+  <Secciones secciones={articulo.secciones} />
+  <FaqList faqs={articulo.faqs} />
+  {
+    rel.length > 0 && (
+      <section class="prose">
+        <h2>Servicios relacionados</h2>
+        <ul>
+          {rel.map((s) => (
+            <li>
+              <a href={`/servicios/${s!.slug}/`}>{s!.titulo}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
+</PageLayout>
+
+<style>
+  .articulo-h1 {
+    max-width: 24ch !important;
+  }
+</style>
