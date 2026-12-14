@@ -1,0 +1,162 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Revisar from '../components/Revisar.astro';
+
+const fundadores = [
+  {
+    nombre: 'José Tomás Wachtendorff',
+    rol: 'Founder & Chief Strategy Officer',
+    linkedin: null as string | null,
+    bio: null as string | null,
+  },
+  {
+    nombre: 'Miguel Ángel Barahona',
+    rol: 'Founder & Chief Creative Officer',
+    linkedin: null as string | null,
+    bio: null as string | null,
+  },
+];
+
+const premios = [
+  'Cannes Lions',
+  'Clio Awards',
+  'Effie Awards Global',
+  'El Ojo de Iberoamérica',
+  'New York Festivals Advertising Awards',
+  'FIAP',
+  'Pinnacle Awards',
+  'FePI',
+  'Lápiz de Platino',
+  'Empresas Creativas de Chile',
+];
+
+const personSchema = fundadores.map((f) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: f.nombre,
+  jobTitle: f.rol,
+  worksFor: { '@id': 'https://theboys.cl/#organization' },
+  ...(f.linkedin ? { sameAs: [f.linkedin] } : {}),
+}));
+---
+
+<PageLayout
+  title="Nosotros: la agencia de publicidad The Boys en Santiago"
+  description="Conoce a The Boys, agencia de publicidad creativa en Santiago de Chile: sus fundadores, su forma de trabajar con el framework Relevant Punch y su laboratorio Brave Lab."
+  breadcrumbs={[{ label: 'Nosotros', href: '/nosotros/' }]}
+>
+  <p class="page-kicker">Nosotros</p>
+  <h1>Una compañía creativa que entiende antes de crear</h1>
+  <p class="lead">
+    The Boys es una agencia de publicidad creativa digital con sede en Santiago de Chile y alcance en Latinoamérica. Nuestro lema es
+    think brave!: ideas valientes, construidas sobre estrategia de negocio y medidas con neurociencia aplicada.
+  </p>
+  <Revisar
+    notas={[
+      { quien: 'Ambos', texto: 'Contar en 2 o 3 frases la historia de The Boys: año de inicio, por qué nació y qué la hace distinta. Hoy el sitio no lo dice.' },
+    ]}
+  />
+
+  <div class="prose">
+    <section>
+      <h2>Cómo trabajamos</h2>
+      <p>
+        Cada proyecto pasa por Relevant Punch, nuestro framework propio. Cruzamos cuatro variables, Marca, Sociedad, Momentos y
+        Atención, para encontrar el golpe relevante para cada marca: una idea que tenga sentido para el negocio y para las personas.
+      </p>
+      <p>
+        Trabajamos con equipos pequeños y senior, con los fundadores involucrados directamente en la estrategia y la creatividad.
+      </p>
+    </section>
+
+    <section>
+      <h2>Brave Lab, nuestro laboratorio de neurociencia</h2>
+      <p>
+        The Boys tiene un laboratorio propio de neurociencia aplicada, <a href="/servicios/neurociencia-aplicada/">Brave Lab</a>, con
+        eye tracking, facial coding, tests de asociación implícita y pruebas de experiencia de usuario. Así podemos medir una idea antes
+        de lanzarla.
+      </p>
+    </section>
+
+    <section>
+      <h2>Fundadores</h2>
+    </section>
+  </div>
+
+  <div class="fundadores">
+    {
+      fundadores.map((f) => (
+        <article class="fundador">
+          <h3>{f.nombre}</h3>
+          <p class="rol">{f.rol}</p>
+          {f.bio ? <p>{f.bio}</p> : <p class="pendiente">[PENDIENTE: trayectoria en 3 o 4 frases y foto]</p>}
+          {f.linkedin && (
+            <a href={f.linkedin} target="_blank" rel="noopener">
+              LinkedIn
+            </a>
+          )}
+        </article>
+      ))
+    }
+  </div>
+  <Revisar
+    notas={[
+      { quien: 'José Tomás', texto: 'Escribir tu trayectoria (3 o 4 frases), enviar una foto y el enlace a tu LinkedIn.' },
+      { quien: 'Miguel Ángel', texto: 'Escribir su trayectoria (3 o 4 frases), con los premios o agencias que quiera mencionar, una foto y su LinkedIn. Lo que sea de su carrera personal (antes de The Boys) hay que decirlo así, para no atribuirlo a la agencia.' },
+    ]}
+  />
+
+  <div class="prose">
+    <section>
+      <h2>Reconocimiento en la industria</h2>
+      <ul>
+        {premios.map((p) => <li>{p}</li>)}
+      </ul>
+    </section>
+  </div>
+  <Revisar
+    notas={[
+      { quien: 'Miguel Ángel', texto: 'Confirmar qué premios son de The Boys como agencia y cuáles de la trayectoria personal de los fundadores, para presentarlos correctamente.' },
+    ]}
+  />
+
+  {personSchema.map((p) => <script type="application/ld+json" set:html={JSON.stringify(p)} is:inline />)}
+</PageLayout>
+
+<style>
+  .fundadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-4);
+    max-width: 960px;
+    margin-top: var(--space-3);
+  }
+  .fundador {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-btn);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .fundador h3 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 400;
+    font-size: 24px;
+  }
+  .fundador .rol {
+    font-size: 14px;
+    color: rgba(250, 250, 250, 0.6);
+  }
+  .fundador a {
+    color: var(--lime);
+  }
+  .pendiente {
+    color: #ffb020;
+    border: 2px dashed #ffb020;
+    border-radius: var(--radius-btn);
+    padding: var(--space-1) var(--space-2);
+    font-size: 14px;
+  }
+</style>

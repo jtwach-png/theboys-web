@@ -4,13 +4,15 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
 import CookieNotice from '../components/CookieNotice.astro';
 import { getImage } from 'astro:assets';
 import ogSrc from '../assets/video-reel-poster.jpg';
+import { SHOW_REVIEW } from '../data/revision';
 
 interface Props {
   title: string;
   description: string;
+  ogType?: 'website' | 'article';
 }
 
-const { title, description } = Astro.props;
+const { title, description, ogType = 'website' } = Astro.props;
 
 const ogImage = await getImage({ src: ogSrc, width: 1200, height: 675, format: 'jpg' });
 const ogImageUrl = new URL(ogImage.src, Astro.site ?? Astro.url).href;
@@ -18,6 +20,7 @@ const ogImageUrl = new URL(ogImage.src, Astro.site ?? Astro.url).href;
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
+  '@id': 'https://theboys.cl/#organization',
   name: 'The Boys',
   legalName: 'Marketing y Publicidad Moob SpA y Locos Chile SpA',
   url: 'https://theboys.cl',
@@ -59,6 +62,7 @@ const orgSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
     <link rel="canonical" href={Astro.url} />
+    {SHOW_REVIEW && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -74,7 +78,7 @@ const orgSchema = {
         href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap"
       />
     </noscript>
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={Astro.url} />

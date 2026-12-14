@@ -2,42 +2,50 @@
 const services = [
   {
     name: 'Creativity',
+    page: '/servicios/creatividad-publicitaria/',
     desc: 'Ideas valientes y memorables que venden y generan voz de marca.',
     featured: false,
   },
   {
     name: 'Business Strategy',
+    page: '/servicios/estrategia-de-negocio/',
     desc: 'Estrategias de alto impacto que crean valor de negocio.',
     featured: false,
   },
   {
     name: 'Brave Lab',
+    page: '/servicios/neurociencia-aplicada/',
     desc: 'Neurociencia aplicada: eye tracking, facial coding, tests de asociación implícita, UX y modelos predictivos. Única agencia en Chile con laboratorio propio.',
     featured: true,
     href: 'https://brave-lab.com',
   },
   {
     name: 'Brand Strategy · Design',
+    page: '/servicios/branding-y-diseno/',
     desc: 'Diseño y estrategia de marca diferenciadora.',
     featured: false,
   },
   {
     name: 'Media · Analytics',
+    page: '/servicios/medios-y-analitica/',
     desc: 'Estrategias de medios y análisis de métricas.',
     featured: false,
   },
   {
     name: 'Experience',
+    page: '/servicios/experiencia-de-cliente/',
     desc: 'Experiencia de consumidor completa, de punta a punta.',
     featured: false,
   },
   {
     name: 'Digital · Now',
+    page: '/servicios/desarrollo-web-y-digital/',
     desc: 'Soluciones digitales: web, juegos, metaverso e IA.',
     featured: false,
   },
   {
     name: 'Inside The Company',
+    page: '/servicios/employer-branding-y-comunicacion-interna/',
     desc: 'Employer branding y comunicación interna para RRHH.',
     featured: false,
   },
@@ -53,8 +61,11 @@ const coffeeHref = `https://wa.me/56982190769?text=${encodeURIComponent('Hola, q
     {
       services.map((s) => (
         <article class:list={['pilar-card', { featured: s.featured }]}>
-          <h3>{s.name}</h3>
+          <h3>
+            <a class="pilar-title-link" href={s.page}>{s.name}</a>
+          </h3>
           <p class="pilar-desc">{s.desc}</p>
+          <a class="pilar-more" href={s.page}>Ver servicio</a>
           {s.href && (
             <a class="pilar-link" href={s.href} target="_blank" rel="noopener noreferrer">
               Ver Brave Lab
@@ -105,6 +116,21 @@ const coffeeHref = `https://wa.me/56982190769?text=${encodeURIComponent('Hola, q
     letter-spacing: 0.03em;
     font-size: 13px;
     color: var(--lila);
+    text-decoration: underline;
+  }
+  .pilar-title-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .pilar-more {
+    display: inline-block;
+    margin-top: var(--space-2);
+    margin-right: var(--space-2);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-size: 13px;
+    color: var(--lime);
     text-decoration: underline;
   }
   .pilar-card h3 {

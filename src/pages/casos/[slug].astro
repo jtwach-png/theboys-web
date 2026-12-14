@@ -1,0 +1,65 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Revisar from '../../components/Revisar.astro';
+import { casos } from '../../data/casos';
+import type { Caso } from '../../data/casos';
+import { servicioBySlug } from '../../data/servicios';
+
+export function getStaticPaths() {
+  return casos.map((c) => ({ params: { slug: c.slug }, props: { caso: c } }));
+}
+
+const { caso } = Astro.props as { caso: Caso };
+const serviciosRel = caso.servicios.map((s) => servicioBySlug(s)).filter(Boolean);
+const bloques = [
+  { h2: 'El desafío', texto: caso.desafio },
+  { h2: 'La idea', texto: caso.idea },
+  { h2: 'El resultado', texto: caso.resultado },
+];
+---
+
+<PageLayout
+  title={`Caso ${caso.cliente} | The Boys`}
+  description={`Cómo The Boys trabajó con ${caso.cliente} (${caso.industria.toLowerCase()}): el desafío, la idea y el resultado.`}
+  breadcrumbs={[
+    { label: 'Casos', href: '/casos/' },
+    { label: caso.cliente, href: `/casos/${caso.slug}/` },
+  ]}
+>
+  <p class="page-kicker">{caso.industria}</p>
+  <h1>{caso.titulo}</h1>
+  <Revisar notas={caso.revisar} />
+  <div class="prose">
+    {
+      bloques.map((b) => (
+        <section>
+          <h2>{b.h2}</h2>
+          {b.texto ? <p>{b.texto}</p> : <p class="pendiente">[PENDIENTE: 2 o 3 frases]</p>}
+        </section>
+      ))
+    }
+    {
+      serviciosRel.length > 0 && (
+        <section>
+          <h2>Servicios</h2>
+          <ul>
+            {serviciosRel.map((s) => (
+              <li>
+                <a href={`/servicios/${s!.slug}/`}>{s!.titulo}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</PageLayout>
+
+<style>
+  .pendiente {
+    color: #ffb020 !important;
+    border: 2px dashed #ffb020;
+    border-radius: var(--radius-btn);
+    padding: var(--space-1) var(--space-2);
+  }
+</style>

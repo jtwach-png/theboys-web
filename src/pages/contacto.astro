@@ -1,0 +1,83 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Revisar from '../components/Revisar.astro';
+
+const contactos = [
+  { nombre: 'José Tomás Wachtendorff', rol: 'Founder & Chief Strategy Officer', email: 'josetomas@theboys.cl', telefono: '+56 9 8219 0769' },
+  { nombre: 'Miguel Ángel Barahona', rol: 'Founder & Chief Creative Officer', email: 'miguelangel@theboys.cl', telefono: '+56 9 9188 4340' },
+];
+const wa = `https://wa.me/56982190769?text=${encodeURIComponent('Hola The Boys, vengo desde su sitio web y quiero conversar sobre un proyecto.')}`;
+---
+
+<PageLayout
+  title="Contacto | The Boys, agencia de publicidad en Santiago"
+  description="Contacta a The Boys, agencia de publicidad creativa en Las Condes, Santiago de Chile. Escríbenos por WhatsApp o correo y conversemos tu proyecto."
+  breadcrumbs={[{ label: 'Contacto', href: '/contacto/' }]}
+  ctaText="¿Tomamos un café?"
+>
+  <p class="page-kicker">Contacto</p>
+  <h1>Conversemos tu próximo proyecto</h1>
+  <p class="lead">
+    La forma más rápida es escribirnos por <a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a>. También puedes
+    escribir directamente a los fundadores.
+  </p>
+
+  <div class="contacto-grid">
+    {
+      contactos.map((c) => (
+        <article class="contacto-card">
+          <h2>{c.nombre}</h2>
+          <p class="rol">{c.rol}</p>
+          <a href={`mailto:${c.email}`}>{c.email}</a>
+          <a href={`tel:${c.telefono.replace(/\s+/g, '')}`}>{c.telefono}</a>
+        </article>
+      ))
+    }
+  </div>
+
+  <div class="prose">
+    <section>
+      <h2>Dónde estamos</h2>
+      <p>Avenida Apoquindo 6550, oficina 205, Las Condes, Santiago de Chile.</p>
+      <p>Trabajamos con marcas de Chile, Argentina, Perú, Colombia, México y otros mercados de Latinoamérica.</p>
+    </section>
+  </div>
+  <Revisar
+    notas={[
+      { quien: 'Ambos', texto: 'Confirmar que la dirección se puede mostrar y si la oficina recibe reuniones con clientes (define la ficha de Google Business).' },
+      { quien: 'Ambos', texto: 'Si quieren, sumar horario de atención y un mapa.' },
+    ]}
+  />
+</PageLayout>
+
+<style>
+  .contacto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-4);
+    max-width: 800px;
+  }
+  .contacto-card {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-btn);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .contacto-card h2 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.3;
+  }
+  .contacto-card .rol {
+    font-size: 14px;
+    color: rgba(250, 250, 250, 0.6);
+  }
+  .contacto-card a {
+    color: var(--lime);
+    font-size: 15px;
+  }
+</style>

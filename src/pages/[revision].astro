@@ -1,0 +1,133 @@
+---
+// Página de revisión: existe solo en la versión de prueba (preview). En producción no se genera.
+import PageLayout from '../layouts/PageLayout.astro';
+import { SHOW_REVIEW, pendientesGenerales } from '../data/revision';
+import type { Nota } from '../data/revision';
+import { servicios } from '../data/servicios';
+import { casosRevision } from '../data/casos';
+import { articulosRevision } from '../data/articulos';
+import { perfiles } from '../data/perfiles';
+
+export function getStaticPaths() {
+  return SHOW_REVIEW ? [{ params: { revision: 'revision' } }] : [];
+}
+
+type Grupo = { titulo: string; href: string; notas: Nota[] };
+const grupos: Grupo[] = [
+  ...servicios.map((s) => ({ titulo: `Servicio: ${s.titulo}`, href: `/servicios/${s.slug}/`, notas: s.revisar })),
+  ...casosRevision.map((c) => ({ titulo: `Caso: ${c.cliente}`, href: `/casos/${c.slug}/`, notas: c.revisar })),
+  ...articulosRevision.map((a) => ({ titulo: `Guía: ${a.titulo}`, href: `/blog/${a.slug}/`, notas: a.revisar })),
+  {
+    titulo: 'Nosotros',
+    href: '/nosotros/',
+    notas: [
+      { quien: 'Ambos', texto: 'Historia de The Boys en 2 o 3 frases.' },
+      { quien: 'José Tomás', texto: 'Trayectoria, foto y LinkedIn.' },
+      { quien: 'Miguel Ángel', texto: 'Trayectoria, foto y LinkedIn, separando lo personal de lo de la agencia.' },
+      { quien: 'Miguel Ángel', texto: 'Qué premios son de la agencia y cuáles de la trayectoria personal.' },
+    ],
+  },
+  {
+    titulo: 'Contacto',
+    href: '/contacto/',
+    notas: [{ quien: 'Ambos', texto: 'Confirmar dirección visible y si la oficina recibe clientes.' }],
+  },
+];
+
+const cuenta = (q: string) =>
+  [...pendientesGenerales, ...grupos.flatMap((g) => g.notas)].filter((n) => n.quien === q || n.quien === 'Ambos').length;
+---
+
+<PageLayout
+  title="Revisión de la versión SEO | The Boys"
+  description="Lista de revisión interna de la versión de prueba."
+  breadcrumbs={[{ label: 'Revisión', href: '/revision/' }]}
+>
+  <p class="page-kicker">Solo en la versión de prueba</p>
+  <h1>Qué revisar antes de publicar</h1>
+  <p class="lead">
+    Esta página no existe en el sitio en vivo. Reúne todo lo que hay que confirmar o completar. Las mismas notas aparecen en
+    amarillo dentro de cada página.
+  </p>
+  <p class="resumen">
+    Para Miguel Ángel: <strong>{cuenta('Miguel Ángel')}</strong> puntos · Para José Tomás: <strong>{cuenta('José Tomás')}</strong> puntos
+    (incluye los de ambos)
+  </p>
+
+  <div class="prose">
+    <h2>Qué cambió en esta versión</h2>
+    <ul>
+      <li>Semana 1: título y descripción del home, H1 con "agencia de publicidad creativa en Santiago de Chile", imagen para compartir y datos de contacto para Google.</li>
+      <li>Nuevas páginas: <a href="/servicios/">Servicios</a> (8 páginas), <a href="/casos/">Casos</a>, <a href="/nosotros/">Nosotros</a>, <a href="/contacto/">Contacto</a> y <a href="/blog/">Guías</a>.</li>
+      <li>Menú con las páginas nuevas, migas de pan y datos estructurados (servicios, preguntas frecuentes, migas y artículos).</li>
+      <li>Las tarjetas de servicios del home llevan a su página.</li>
+      <li>Reel más liviano: la misma pieza en 720p.</li>
+      <li>Los casos y la guía de precios en borrador no se publican en el sitio en vivo hasta marcarlos como listos.</li>
+    </ul>
+
+    <h2>Pendientes generales</h2>
+    <ul>
+      {pendientesGenerales.map((n) => <li><strong>{n.quien}:</strong> {n.texto}</li>)}
+    </ul>
+
+    <h2>Por página</h2>
+    {
+      grupos.map((g) => (
+        <section>
+          <h3>
+            <a href={g.href}>{g.titulo}</a>
+          </h3>
+          <ul>
+            {g.notas.map((n) => (
+              <li>
+                <strong>{n.quien}:</strong> {n.texto}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    <h2>Textos para perfiles externos</h2>
+    <p>Para copiar en cada plataforma una vez aprobados. No los he publicado en ninguna.</p>
+    {
+      perfiles.map((p) => (
+        <section>
+          <h3>{p.plataforma}</h3>
+          <p class="nota-perfil">{p.nota}</p>
+          {p.campos.map((c) => (
+            <div class="campo">
+              <p class="campo-nombre">{c.nombre}</p>
+              <p class="campo-texto">{c.texto}</p>
+            </div>
+          ))}
+        </section>
+      ))
+    }
+  </div>
+</PageLayout>
+
+<style>
+  .resumen {
+    margin-bottom: var(--space-4);
+    color: #ffd27a;
+  }
+  .nota-perfil {
+    font-size: 14px !important;
+    color: rgba(250, 250, 250, 0.55) !important;
+  }
+  .campo {
+    border-left: 2px solid rgba(255, 255, 255, 0.2);
+    padding-left: var(--space-2);
+    margin: var(--space-2) 0;
+  }
+  .campo-nombre {
+    font-size: 12px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: rgba(250, 250, 250, 0.5) !important;
+  }
+  .campo-texto {
+    white-space: pre-line;
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+import type { Seccion } from '../data/servicios';
+interface Props {
+  secciones: Seccion[];
+}
+const { secciones } = Astro.props;
+const pendiente = (t: string) => t.startsWith('[PENDIENTE');
+---
+
+<div class="prose">
+  {
+    secciones.map((s) => (
+      <section>
+        <h2>{s.h2}</h2>
+        {s.parrafos.map((p) => (
+          <p class:list={{ pendiente: pendiente(p) }}>{p}</p>
+        ))}
+        {s.lista && (
+          <ul>
+            {s.lista.map((li) => (
+              <li>{li}</li>
+            ))}
+          </ul>
+        )}
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .pendiente {
+    color: #ffb020 !important;
+    border: 2px dashed #ffb020;
+    border-radius: var(--radius-btn);
+    padding: var(--space-1) var(--space-2);
+  }
+</style>
