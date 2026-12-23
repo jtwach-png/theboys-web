@@ -1,4 +1,7 @@
 ---
+import { FORMSPREE_URL } from '../data/formulario';
+import { SHOW_REVIEW } from '../data/revision';
+const mostrarCotizar = Boolean(FORMSPREE_URL) || SHOW_REVIEW;
 const contactos = [
   {
     nombre: 'José Tomás Wachtendorff',
@@ -35,9 +38,22 @@ const contactos = [
       ))
     }
   </div>
+  {mostrarCotizar && <a class="cotizar-link" href="/contacto/#cotizar">Cotizar un proyecto</a>}
 </section>
 
 <style>
+  .cotizar-link {
+    display: inline-block;
+    margin-top: var(--space-4);
+    background: var(--lime);
+    color: var(--ink);
+    border-radius: var(--radius-btn);
+    padding: 14px 28px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-size: 14px;
+  }
   .contacto-title {
     position: relative;
     display: inline-block;

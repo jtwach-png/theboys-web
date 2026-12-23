@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import Revisar from '../components/Revisar.astro';
+import CotizarForm from '../components/CotizarForm.astro';
 
 const contactos = [
   { nombre: 'José Tomás Wachtendorff', rol: 'Fundador · Director de Estrategia', email: 'josetomas@theboys.cl', telefono: '+56 9 8219 0769' },
@@ -34,6 +35,8 @@ const wa = `https://wa.me/56982190769?text=${encodeURIComponent('Hola The Boys, 
       ))
     }
   </div>
+
+  <CotizarForm />
 
   <div class="prose">
     <section>
