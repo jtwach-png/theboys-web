@@ -23,7 +23,8 @@
 <section class="hero">
   <div class="hero-col hero-col-hook" id="heroHook">
     <h1 class="kicker">Agencia de publicidad creativa en Santiago de Chile</h1>
-    <p class="headline">THINK<br />BRAVE!</p>
+    <p class="headline">Hacer ruido<br />es fácil.</p>
+    <p class="headline-2">Generar impacto es otra cosa.</p>
     <svg class="underline-wrap" viewBox="0 0 420 40" aria-hidden="true">
       <path
         id="stroke-path"
@@ -34,10 +35,13 @@
   </div>
   <div class="hero-col hero-col-support">
     <p class="subhead">
-      Somos una compañía creativa que entiende antes de crear: unimos estrategia de negocio, neurociencia aplicada y creatividad para construir marcas.
+      Somos una agencia de publicidad creativa chilena, nacida en Santiago.
+    </p>
+    <p class="subhead">
+      Nos apasiona entender a las personas: cómo piensan, sienten y actúan. Porque entender su comportamiento nos permite crear ideas, estrategias y soluciones que conectan con ellas y generan valor para las marcas.
     </p>
     <p class="credential">
-      <span class="dot"></span>Única agencia en Chile con laboratorio propio de Neurociencia Aplicada
+      <span class="dot"></span>Think brave!
     </p>
     <a class="cta" href="#servicios">Ver servicios</a>
   </div>
@@ -79,12 +83,22 @@
   .headline {
     font-family: var(--font-display);
     text-transform: uppercase;
-    font-size: clamp(48px, 8vw, 128px);
+    font-size: clamp(44px, 6.5vw, 104px);
     line-height: 0.92;
     letter-spacing: 0.01em;
     font-weight: 700;
     filter: url(#distort);
     color: var(--paper);
+  }
+  .headline-2 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: clamp(20px, 2.6vw, 34px);
+    line-height: 1.05;
+    font-weight: 700;
+    color: var(--lime);
+    margin-top: var(--space-2);
+    max-width: 480px;
   }
   .underline-wrap {
     width: min(340px, 60vw);
@@ -188,7 +202,7 @@
     gsap.set('#stroke-path', { strokeDashoffset: 600 });
     gsap.to('#stroke-path', { strokeDashoffset: 0, duration: 1.4, delay: 0.4, ease: 'power2.inOut' });
     gsap.from('.headline', { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out' });
-    gsap.from('.kicker, .subhead, .cta', { opacity: 0, y: 16, duration: 0.8, stagger: 0.08, delay: 0.2 });
+    gsap.from('.kicker, .headline-2, .subhead, .cta', { opacity: 0, y: 16, duration: 0.8, stagger: 0.08, delay: 0.2 });
   }
 
   const turb = document.getElementById('turb');

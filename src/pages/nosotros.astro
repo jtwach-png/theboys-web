@@ -5,13 +5,13 @@ import Revisar from '../components/Revisar.astro';
 const fundadores = [
   {
     nombre: 'José Tomás Wachtendorff',
-    rol: 'Founder & Chief Strategy Officer',
+    rol: 'Fundador · Director de Estrategia',
     linkedin: null as string | null,
     bio: null as string | null,
   },
   {
     nombre: 'Miguel Ángel Barahona',
-    rol: 'Founder & Chief Creative Officer',
+    rol: 'Fundador · Director General Creativo',
     linkedin: null as string | null,
     bio: null as string | null,
   },
@@ -108,17 +108,13 @@ const personSchema = fundadores.map((f) => ({
 
   <div class="prose">
     <section>
-      <h2>Reconocimiento en la industria</h2>
+      <h2>Trayectoria y reconocimientos</h2>
+      <p>La experiencia de quienes lideran The Boys incluye proyectos reconocidos en algunos de los principales festivales y escenarios de la industria creativa nacional e internacional.</p>
       <ul>
         {premios.map((p) => <li>{p}</li>)}
       </ul>
     </section>
   </div>
-  <Revisar
-    notas={[
-      { quien: 'Miguel Ángel', texto: 'Confirmar qué premios son de The Boys como agencia y cuáles de la trayectoria personal de los fundadores, para presentarlos correctamente.' },
-    ]}
-  />
 
   {personSchema.map((p) => <script type="application/ld+json" set:html={JSON.stringify(p)} is:inline />)}
 </PageLayout>

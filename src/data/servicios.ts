@@ -103,12 +103,12 @@ export const servicios: Servicio[] = [
   },
   {
     slug: 'estrategia-de-negocio',
-    nombre: 'Business Strategy',
+    nombre: 'Estrategia & Negocios',
     titulo: 'Estrategia de negocio y marketing',
     seoTitle: 'Estrategia de negocio y marketing para marcas | The Boys',
     description:
       'Estrategia de negocio y de marketing para empresas en Chile: diagnóstico, posicionamiento, plan de comunicación y métricas que conectan la marca con los resultados.',
-    resumen: 'Estrategia que conecta la comunicación con los objetivos del negocio.',
+    resumen: 'Estrategias enfocadas en la necesidad de tu negocio, con objetivos claros y medibles.',
     intro:
       'Antes de crear, entendemos. Ayudamos a empresas a ordenar qué quieren lograr, con quién y cómo, para que cada peso invertido en comunicación responda a un objetivo de negocio claro.',
     secciones: [
@@ -136,7 +136,7 @@ export const servicios: Servicio[] = [
         h2: 'Cómo trabajamos',
         parrafos: [
           'Partimos con entrevistas al equipo del cliente y revisión de información existente. Luego hacemos el análisis, presentamos hallazgos y construimos juntos el plan. Cerramos con un documento accionable y, si el cliente lo necesita, con el acompañamiento de su ejecución.',
-          'El proyecto lo lidera José Tomás Wachtendorff, socio fundador y Chief Strategy Officer de The Boys.',
+          'El proyecto lo lidera José Tomás Wachtendorff, socio fundador y Director de Estrategia de The Boys.',
         ],
       },
     ],
@@ -227,12 +227,12 @@ export const servicios: Servicio[] = [
   },
   {
     slug: 'branding-y-diseno',
-    nombre: 'Brand Strategy · Design',
+    nombre: 'Construcción de marcas',
     titulo: 'Branding y diseño de marca en Santiago',
     seoTitle: 'Branding y diseño de marca en Santiago, Chile | The Boys',
     description:
       'Agencia de branding en Santiago: estrategia de marca, naming, identidad visual y manual de marca para empresas que necesitan crear o renovar su marca.',
-    resumen: 'Estrategia de marca, identidad visual y sistemas de diseño.',
+    resumen: 'Marcas construidas desde su posicionamiento y personalidad hasta su identidad visual.',
     intro:
       'Creamos y renovamos marcas. Desde la estrategia y el nombre hasta la identidad visual y el manual de uso, para que la marca se vea y se comporte igual en todos los puntos de contacto.',
     secciones: [
@@ -282,12 +282,12 @@ export const servicios: Servicio[] = [
   },
   {
     slug: 'medios-y-analitica',
-    nombre: 'Media · Analytics',
+    nombre: 'Medios & Analítica',
     titulo: 'Planificación de medios y analítica',
     seoTitle: 'Planificación de medios digitales y analítica | The Boys',
     description:
       'Planificación y compra de medios digitales y tradicionales, con medición y analítica para optimizar la inversión publicitaria en Chile y Latinoamérica.',
-    resumen: 'Medios digitales y tradicionales, con medición continua.',
+    resumen: 'Campañas en distintos medios y formatos, analizadas para optimizar la inversión.',
     intro:
       'Llevamos las ideas a las personas correctas, en el momento correcto y con la inversión justa. Planificamos medios digitales y tradicionales y medimos de forma continua para optimizar.',
     secciones: [
@@ -381,12 +381,12 @@ export const servicios: Servicio[] = [
   },
   {
     slug: 'desarrollo-web-y-digital',
-    nombre: 'Digital · Now',
+    nombre: 'Experiencias digitales',
     titulo: 'Desarrollo web, e-commerce y soluciones digitales',
     seoTitle: 'Desarrollo web y soluciones digitales en Santiago | The Boys',
     description:
       'Desarrollo de sitios web, e-commerce, apps, juegos e inteligencia artificial para marcas en Chile. Diseño, desarrollo y medición en un mismo equipo.',
-    resumen: 'Web, e-commerce, apps, juegos, metaverso e IA.',
+    resumen: 'Sitios web, plataformas interactivas, juegos y experiencias digitales con IA.',
     intro:
       'Diseñamos y desarrollamos productos digitales: sitios web, tiendas online, apps, juegos y soluciones con inteligencia artificial. Con el mismo cuidado por la marca que ponemos en una campaña.',
     secciones: [
@@ -434,12 +434,12 @@ export const servicios: Servicio[] = [
   },
   {
     slug: 'employer-branding-y-comunicacion-interna',
-    nombre: 'Inside The Company',
+    nombre: 'Personas & Talento',
     titulo: 'Employer branding y comunicación interna',
     seoTitle: 'Employer branding y comunicación interna en Chile | The Boys',
     description:
       'Employer branding y comunicación interna para equipos de personas y RRHH en Chile: marca empleadora, campañas internas, cultura y atracción de talento.',
-    resumen: 'Employer branding y comunicación interna para equipos de personas.',
+    resumen: 'Neurociencia e investigación para que RR. HH. entienda y mejore la experiencia de sus equipos.',
     intro:
       'Ayudamos a las áreas de personas y recursos humanos a contar quiénes son como empresa: para atraer al talento correcto, alinear a los equipos y cuidar la cultura.',
     secciones: [

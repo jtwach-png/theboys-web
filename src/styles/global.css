@@ -53,6 +53,14 @@ video {
   margin-bottom: var(--space-6);
   color: var(--paper);
 }
+.section-intro {
+  max-width: 680px;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.5;
+  color: rgba(250, 250, 250, 0.75);
+  margin-top: calc(var(--space-2) - var(--space-6));
+  margin-bottom: var(--space-6);
+}
 .hand-stroke {
   display: block;
   pointer-events: none;

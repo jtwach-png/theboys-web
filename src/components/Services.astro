@@ -1,62 +1,43 @@
 ---
 const services = [
   {
-    name: 'Creativity',
-    page: '/servicios/creatividad-publicitaria/',
-    desc: 'Ideas valientes y memorables que venden y generan voz de marca.',
-    featured: false,
-  },
-  {
-    name: 'Business Strategy',
+    name: 'Estrategia & Negocios',
     page: '/servicios/estrategia-de-negocio/',
-    desc: 'Estrategias de alto impacto que crean valor de negocio.',
+    desc: 'Buscamos crear estrategias enfocadas en la necesidad de tu negocio, con objetivos claros y medibles.',
     featured: false,
   },
   {
-    name: 'Brave Lab',
-    page: '/servicios/neurociencia-aplicada/',
-    desc: 'Neurociencia aplicada: eye tracking, facial coding, tests de asociación implícita, UX y modelos predictivos. Única agencia en Chile con laboratorio propio.',
-    featured: true,
-    href: 'https://brave-lab.com',
-  },
-  {
-    name: 'Brand Strategy · Design',
+    name: 'Construcción de marcas',
     page: '/servicios/branding-y-diseno/',
-    desc: 'Diseño y estrategia de marca diferenciadora.',
+    desc: 'Construimos marcas desde su posicionamiento y personalidad hasta su identidad visual. Definimos qué representan, cómo se expresan y cómo se presentan en cada punto de contacto.',
     featured: false,
   },
   {
-    name: 'Media · Analytics',
+    name: 'Medios & Analítica',
     page: '/servicios/medios-y-analitica/',
-    desc: 'Estrategias de medios y análisis de métricas.',
+    desc: 'Planificamos y gestionamos campañas en distintos medios, plataformas y formatos. Analizamos su desempeño para optimizar la inversión y mejorar los resultados.',
     featured: false,
   },
   {
-    name: 'Experience',
-    page: '/servicios/experiencia-de-cliente/',
-    desc: 'Experiencia de consumidor completa, de punta a punta.',
-    featured: false,
-  },
-  {
-    name: 'Digital · Now',
+    name: 'Experiencias digitales',
     page: '/servicios/desarrollo-web-y-digital/',
-    desc: 'Soluciones digitales: web, juegos, metaverso e IA.',
+    desc: 'Diseñamos y desarrollamos sitios web, plataformas interactivas, juegos y experiencias digitales que conectan marcas con personas. Integramos inteligencia artificial y nuevas tecnologías para crear soluciones innovadoras.',
     featured: false,
   },
   {
-    name: 'Inside The Company',
+    name: 'Personas & Talento',
     page: '/servicios/employer-branding-y-comunicacion-interna/',
-    desc: 'Employer branding y comunicación interna para RRHH.',
+    desc: 'Aplicamos neurociencia y metodologías de investigación para comprender el comportamiento de las personas en el entorno laboral. Medimos atención, emociones y respuestas frente a distintos estímulos para ayudar a RR. HH. a mejorar la selección, capacitación, liderazgo, clima y experiencia de sus equipos.',
     featured: false,
   },
-];
+] as { name: string; page: string; desc: string; featured: boolean; href?: string }[];
 
 const coffeeHref = `https://wa.me/56982190769?text=${encodeURIComponent('Hola, quiero agendar un café con The Boys')}`;
 ---
 
 <section id="servicios" class="section pilares">
   <p class="section-kicker">Los servicios de The Boys, agencia de publicidad creativa digital en Chile y Latinoamérica</p>
-  <h2 class="section-title">Nuestros servicios</h2>
+  <h2 class="section-title">Cómo hacemos crecer tu negocio</h2>
   <div class="pilares-grid">
     {
       services.map((s) => (
