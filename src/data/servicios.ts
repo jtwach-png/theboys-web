@@ -26,7 +26,7 @@ const revisionComun: Nota = {
 export const servicios: Servicio[] = [
   {
     slug: 'creatividad-publicitaria',
-    nombre: 'Creativity',
+    nombre: 'Creatividad & Campañas',
     titulo: 'Creatividad publicitaria con ideas valientes',
     seoTitle: 'Creatividad publicitaria y campañas en Santiago | The Boys',
     description:

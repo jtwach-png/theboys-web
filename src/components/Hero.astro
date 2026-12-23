@@ -1,4 +1,8 @@
 ---
+interface Props {
+  braveLab?: boolean;
+}
+const { braveLab = false } = Astro.props;
 ---
 
 <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
@@ -43,6 +47,11 @@
     <p class="credential">
       <span class="dot"></span>Think brave!
     </p>
+    {braveLab && (
+      <p class="credential">
+        <span class="dot"></span>Única agencia en Chile con laboratorio propio de neurociencia aplicada: <a href="https://brave-lab.com" target="_blank" rel="noopener noreferrer">Brave Lab</a>
+      </p>
+    )}
     <a class="cta" href="#servicios">Ver servicios</a>
   </div>
   <video class="hero-badge" autoplay muted loop playsinline aria-hidden="true">
@@ -126,6 +135,10 @@
     font-size: 14px;
     color: var(--paper);
     margin-bottom: var(--space-4);
+  }
+  .credential a {
+    color: var(--lime);
+    text-decoration: underline;
   }
   .credential .dot {
     width: 6px;

@@ -1,0 +1,56 @@
+---
+// Propuestas del home para comparar. Solo existen en la versión de prueba.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Home from '../../components/Home.astro';
+import { SHOW_REVIEW } from '../../data/revision';
+
+export function getStaticPaths() {
+  return SHOW_REVIEW
+    ? [
+        { params: { propuesta: 'con-brave-lab' } },
+        { params: { propuesta: 'sin-brave-lab' } },
+        { params: { propuesta: undefined } },
+      ]
+    : [];
+}
+
+const { propuesta } = Astro.params;
+const comparar = propuesta === undefined;
+const conBraveLab = propuesta === 'con-brave-lab';
+---
+
+<BaseLayout
+  title={comparar ? 'Propuestas del home | The Boys' : conBraveLab ? 'Propuesta A: con Brave Lab | The Boys' : 'Propuesta B: sin Brave Lab | The Boys'}
+  description="Propuesta del home de The Boys para revisión interna."
+>
+  {
+    comparar ? (
+      <main class="comparar">
+        <h1>Propuestas del home de theboys.cl (versión de prueba, no publicada)</h1>
+        <div class="comparar-grid">
+          <section>
+            <h2>A. Con Brave Lab · <a href="/propuestas/con-brave-lab/">abrir completa</a></h2>
+            <div class="frame"><iframe src="/propuestas/con-brave-lab/" title="Propuesta con Brave Lab" /></div>
+          </section>
+          <section>
+            <h2>B. Sin Brave Lab · <a href="/propuestas/sin-brave-lab/">abrir completa</a></h2>
+            <div class="frame"><iframe src="/propuestas/sin-brave-lab/" title="Propuesta sin Brave Lab" /></div>
+          </section>
+        </div>
+      </main>
+    ) : (
+      <Home braveLab={conBraveLab} />
+    )
+  }
+</BaseLayout>
+
+<style>
+  .comparar { padding: 16px; }
+  .comparar h1 { font-size: 18px; margin-bottom: 16px; color: var(--paper); }
+  .comparar h2 { font-size: 15px; margin-bottom: 8px; color: var(--paper); }
+  .comparar h2 a { color: var(--lime); text-decoration: underline; }
+  .comparar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .frame { width: 100%; height: 85vh; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.2); }
+  .frame iframe { width: 200%; height: 200%; border: 0; transform: scale(0.5); transform-origin: 0 0; }
+  @media (max-width: 900px) { .comparar-grid { grid-template-columns: 1fr; } }
+</style>

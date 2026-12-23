@@ -1,0 +1,32 @@
+---
+// Contenido del home. braveLab muestra la línea del laboratorio en el inicio
+// y la tarjeta de Brave Lab en servicios (propuesta A). Sin él, propuesta B.
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Reel from './Reel.astro';
+import RelevantPunch from './RelevantPunch.astro';
+import Services from './Services.astro';
+import Clientes from './Clientes.astro';
+import Trayectoria from './Trayectoria.astro';
+import FAQ from './FAQ.astro';
+import Contacto from './Contacto.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  braveLab?: boolean;
+}
+const { braveLab = false } = Astro.props;
+---
+
+<Header />
+<main>
+  <Hero braveLab={braveLab} />
+  <Reel />
+  <RelevantPunch />
+  <Services braveLab={braveLab} />
+  <Clientes />
+  <Trayectoria />
+  <FAQ />
+  <Contacto />
+</main>
+<Footer />

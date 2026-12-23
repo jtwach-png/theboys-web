@@ -1,9 +1,21 @@
 ---
-const services = [
+interface Props {
+  braveLab?: boolean;
+}
+const { braveLab = false } = Astro.props;
+
+type Servicio = { name: string; page: string; desc: string; featured: boolean; href?: string };
+const base: Servicio[] = [
   {
     name: 'Estrategia & Negocios',
     page: '/servicios/estrategia-de-negocio/',
     desc: 'Buscamos crear estrategias enfocadas en la necesidad de tu negocio, con objetivos claros y medibles.',
+    featured: false,
+  },
+  {
+    name: 'Creatividad & Campañas',
+    page: '/servicios/creatividad-publicitaria/',
+    desc: 'Ideas valientes y campañas que se recuerdan, pensadas para cada canal.',
     featured: false,
   },
   {
@@ -30,7 +42,17 @@ const services = [
     desc: 'Aplicamos neurociencia y metodologías de investigación para comprender el comportamiento de las personas en el entorno laboral. Medimos atención, emociones y respuestas frente a distintos estímulos para ayudar a RR. HH. a mejorar la selección, capacitación, liderazgo, clima y experiencia de sus equipos.',
     featured: false,
   },
-] as { name: string; page: string; desc: string; featured: boolean; href?: string }[];
+];
+
+const braveLabCard: Servicio = {
+  name: 'Brave Lab',
+  page: '/servicios/neurociencia-aplicada/',
+  desc: 'Neurociencia aplicada: eye tracking, facial coding, tests de asociación implícita, UX y modelos predictivos. Única agencia en Chile con laboratorio propio.',
+  featured: true,
+  href: 'https://brave-lab.com',
+};
+
+const services: Servicio[] = braveLab ? [...base, braveLabCard] : base;
 
 const coffeeHref = `https://wa.me/56982190769?text=${encodeURIComponent('Hola, quiero agendar un café con The Boys')}`;
 ---

@@ -1,31 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import Reel from '../components/Reel.astro';
-import RelevantPunch from '../components/RelevantPunch.astro';
-import Services from '../components/Services.astro';
-import Clientes from '../components/Clientes.astro';
-import Trayectoria from '../components/Trayectoria.astro';
-import FAQ from '../components/FAQ.astro';
-import Contacto from '../components/Contacto.astro';
-import Footer from '../components/Footer.astro';
+import Home from '../components/Home.astro';
 ---
 
 <BaseLayout
   title="Agencia de publicidad creativa en Santiago, Chile | The Boys"
   description="Agencia de publicidad creativa digital en Santiago de Chile. Ideas valientes, estrategia de negocio y neurociencia aplicada con Brave Lab, nuestro laboratorio propio."
 >
-  <Header />
-  <main>
-    <Hero />
-    <Reel />
-    <RelevantPunch />
-    <Services />
-    <Clientes />
-    <Trayectoria />
-    <FAQ />
-    <Contacto />
-  </main>
-  <Footer />
+  <Home braveLab={true} />
 </BaseLayout>
