@@ -1,118 +1,48 @@
 ---
 // Formulario para cotizar servicios o invitarnos a una licitación.
-// Las preguntas cambian según lo que elige la persona.
+// Versión corta: 4 campos y un mensaje opcional.
 import { FORMSPREE_URL } from '../data/formulario';
 import { SHOW_REVIEW } from '../data/revision';
 import Revisar from './Revisar.astro';
 
 const mostrar = Boolean(FORMSPREE_URL) || SHOW_REVIEW;
 
-const servicios = [
-  'Estrategia & Negocios',
-  'Creatividad & Campañas',
-  'Construcción de marcas',
-  'Medios & Analítica',
-  'Experiencias digitales',
-  'Personas & Talento',
-  'Aún no lo sé',
-];
-const plazos = ['Lo antes posible', 'En 1 a 3 meses', 'En 3 a 6 meses', 'Más adelante'];
-const presupuestos = ['Aún no lo sé', 'Menos de 50 UF', 'Entre 50 y 150 UF', 'Entre 150 y 400 UF', 'Más de 400 UF'];
-const plataformas = ['SAP Ariba', 'Levelpath', 'Mercado Público', 'Correo directo', 'Otra'];
+const motivos = ['Cotizar un servicio', 'Invitarlos a una licitación o RFP', 'Otra consulta'];
 ---
 
 {
   mostrar && (
     <section id="cotizar" class="cotizar">
       <h2 class="cotizar-title">Cuéntanos qué necesitas</h2>
-      <p class="cotizar-lead">Responde unas pocas preguntas y te contactamos dentro de 2 días hábiles.</p>
+      <p class="cotizar-lead">Déjanos tus datos y te contactamos dentro de 2 días hábiles.</p>
 
       <form class="cotizar-form" action={FORMSPREE_URL || '#'} method="POST" data-endpoint={FORMSPREE_URL}>
-        <fieldset>
-          <legend>¿Qué quieres hacer?</legend>
-          <label class="opt"><input type="radio" name="tipo" value="Cotizar un servicio" checked /> Cotizar un servicio</label>
-          <label class="opt"><input type="radio" name="tipo" value="Invitar a una licitación o RFP" /> Invitarlos a una licitación o RFP</label>
-          <label class="opt"><input type="radio" name="tipo" value="Otra consulta" /> Otra consulta</label>
-        </fieldset>
-
-        <div class="grupo" data-para="Cotizar un servicio">
-          <fieldset>
-            <legend>¿Qué servicio te interesa?</legend>
-            <div class="checks">
-              {servicios.map((s) => (
-                <label class="opt"><input type="checkbox" name="servicios" value={s} /> {s}</label>
-              ))}
-            </div>
-          </fieldset>
-          <label>
-            ¿Qué quieres lograr?
-            <textarea name="objetivo" rows="3" placeholder="Por ejemplo: lanzar un producto, reposicionar la marca, vender más online"></textarea>
-          </label>
-          <div class="fila">
-            <label>
-              ¿Para cuándo?
-              <select name="plazo">{plazos.map((p) => <option>{p}</option>)}</select>
-            </label>
-            <label>
-              Presupuesto aproximado
-              <select name="presupuesto">{presupuestos.map((p) => <option>{p}</option>)}</select>
-            </label>
-          </div>
-        </div>
-
-        <div class="grupo" data-para="Invitar a una licitación o RFP" hidden>
-          <label>
-            Nombre de la licitación o RFP
-            <input type="text" name="licitacion" />
-          </label>
-          <div class="fila">
-            <label>
-              ¿Dónde se publica?
-              <select name="plataforma">{plataformas.map((p) => <option>{p}</option>)}</select>
-            </label>
-            <label>
-              Fecha de cierre
-              <input type="date" name="cierre" />
-            </label>
-          </div>
-          <label>
-            ¿Qué buscan? (alcance en pocas palabras)
-            <textarea name="alcance" rows="3"></textarea>
-          </label>
-        </div>
-
-        <div class="grupo" data-para="Otra consulta" hidden>
-          <label>
-            Tu consulta
-            <textarea name="consulta" rows="4"></textarea>
-          </label>
-        </div>
-
         <div class="fila">
           <label>Nombre<input type="text" name="nombre" required autocomplete="name" /></label>
           <label>Empresa<input type="text" name="empresa" required autocomplete="organization" /></label>
         </div>
-        <div class="fila">
-          <label>Correo<input type="email" name="email" required autocomplete="email" /></label>
-          <label>Teléfono (opcional)<input type="tel" name="telefono" autocomplete="tel" /></label>
-        </div>
-
-        <label class="opt consentimiento">
-          <input type="checkbox" name="consentimiento" value="Sí" required />
-          Acepto que The Boys use estos datos solo para responder mi solicitud. <a href="/privacidad/">Política de privacidad</a>
+        <label>Correo de trabajo<input type="email" name="email" required autocomplete="email" /></label>
+        <label>
+          ¿En qué te podemos ayudar?
+          <select name="motivo" required>{motivos.map((m) => <option>{m}</option>)}</select>
+        </label>
+        <label>
+          Mensaje (opcional)
+          <textarea name="mensaje" rows="3" placeholder="Cuéntanos en pocas palabras qué necesitas o qué licitación es"></textarea>
         </label>
 
         <input type="text" name="_gotcha" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <input type="hidden" name="_subject" value="Nueva solicitud desde theboys.cl" />
+        <input type="hidden" name="_subject" value="theboys.cl: nueva solicitud" />
 
-        <button type="submit" class="cotizar-btn">Enviar solicitud</button>
+        <button type="submit" class="cotizar-btn">Enviar</button>
+        <p class="cotizar-privacidad">Usamos tus datos solo para responderte. <a href="/privacidad/">Política de privacidad</a></p>
         <p class="cotizar-estado" role="status" aria-live="polite"></p>
       </form>
 
       <Revisar
         notas={[
-          { quien: 'José Tomás', texto: 'Crear el correo que recibe las solicitudes (por ejemplo contacto@theboys.cl, como alias o grupo en Zoho), abrir la cuenta gratis de Formspree con ese correo y pasar el código del formulario para conectarlo. Mientras no esté conectado, este formulario no envía nada y no aparece en el sitio publicado.' },
-          { quien: 'Ambos', texto: 'Revisar los rangos de presupuesto (hoy en UF, propuestos por Claude) y el plazo de respuesta de 2 días hábiles.' },
+          { quien: 'José Tomás', texto: 'Abrir la cuenta gratis de Formspree con josetomas@theboys.cl y pasar el código del formulario para conectarlo. Mientras no esté conectado, este formulario no envía nada y no aparece en el sitio publicado.' },
+          { quien: 'Ambos', texto: 'Confirmar el plazo de respuesta de 2 días hábiles.' },
           { quien: 'Ambos', texto: 'La página de privacidad hoy dice que el sitio no guarda datos personales. Con el formulario eso cambia: hay que actualizarla antes de publicar.' },
         ]}
       />
@@ -195,19 +125,6 @@ const plataformas = ['SAP Ariba', 'Levelpath', 'Mercado Público', 'Correo direc
     width: 18px;
     height: 18px;
   }
-  .checks {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: var(--space-1);
-  }
-  .grupo {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-  .grupo[hidden] {
-    display: none;
-  }
   .fila {
     display: flex;
     gap: var(--space-3);
@@ -216,7 +133,11 @@ const plataformas = ['SAP Ariba', 'Levelpath', 'Mercado Público', 'Correo direc
   .fila > label {
     min-width: 220px;
   }
-  .consentimiento a {
+  .cotizar-privacidad {
+    font-size: 13px;
+    color: rgba(250, 250, 250, 0.6);
+  }
+  .cotizar-privacidad a {
     color: var(--lime);
     text-decoration: underline;
   }
@@ -250,20 +171,12 @@ const plataformas = ['SAP Ariba', 'Levelpath', 'Mercado Público', 'Correo direc
 <script>
   const form = document.querySelector<HTMLFormElement>('.cotizar-form');
   if (form) {
-    const grupos = form.querySelectorAll<HTMLElement>('.grupo');
+    const motivo = form.querySelector<HTMLSelectElement>('select[name="motivo"]');
+    const asunto = form.querySelector<HTMLInputElement>('input[name="_subject"]');
     const actualizar = () => {
-      const tipo = (form.querySelector('input[name="tipo"]:checked') as HTMLInputElement | null)?.value;
-      grupos.forEach((g) => {
-        const visible = g.dataset.para === tipo;
-        g.hidden = !visible;
-        g.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea').forEach((el) => {
-          el.disabled = !visible;
-        });
-      });
-      const asunto = form.querySelector<HTMLInputElement>('input[name="_subject"]');
-      if (asunto) asunto.value = `theboys.cl: ${tipo ?? 'solicitud'}`;
+      if (asunto && motivo) asunto.value = `theboys.cl: ${motivo.value}`;
     };
-    form.querySelectorAll('input[name="tipo"]').forEach((r) => r.addEventListener('change', actualizar));
+    motivo?.addEventListener('change', actualizar);
     actualizar();
 
     const estado = form.querySelector<HTMLElement>('.cotizar-estado');
