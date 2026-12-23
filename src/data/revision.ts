@@ -19,6 +19,6 @@ export const pendientesGenerales: Nota[] = [
   { quien: 'Miguel Ángel', texto: 'Revisar el diseño de las páginas nuevas (usan los colores y tipografías del sitio, sin fotos todavía). Idealmente sumar imágenes por servicio.' },
   { quien: 'Miguel Ángel', texto: 'Revisar la versión liviana del reel (720p, mucho más rápida de cargar) y decir si la calidad visual está bien.' },
   { quien: 'Ambos', texto: 'Revisar y ajustar los textos para perfiles externos (Clutch, The Manifest, Sortlist, LinkedIn, Google Business) que están al final de esta página.' },
-  { quien: 'José Tomás', texto: 'Formulario para cotizar en /contacto/#cotizar: falta la cuenta de Formspree con josetomas@theboys.cl para conectarlo. También actualizar la página de privacidad.' },
+  { quien: 'José Tomás', texto: 'Formulario para cotizar en /contacto/#cotizar: ya conectado a Formspree (llega a contacto@theboys.cl). Falta actualizar la página de privacidad antes de publicar.' },
   { quien: 'Ambos', texto: 'Aprobar la versión completa antes de publicarla. Nada de esto está en el sitio en vivo.' },
 ];
