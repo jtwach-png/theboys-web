@@ -1,27 +1,19 @@
 # The Boys
 
-> Agencia de publicidad creativa digital con sede en Santiago de Chile y alcance en Latinoamérica (Marketing y Publicidad Moob SpA y Locos Chile SpA). Tagline: "think brave!". Framework propio: Relevant Punch™ (Marca, Sociedad, Momentos y Atención).
+> The Boys es una agencia de publicidad creativa con sede en Santiago de Chile (Avenida Apoquindo 6550, oficina 205, Las Condes) que trabaja con marcas de Chile y Latinoamérica. Razones sociales: Marketing y Publicidad Moob SpA y Locos Chile SpA. Fundadores: Miguel Ángel Barahona (director creativo) y José Tomás Wachtendorff (director de estrategia). Método propio: Relevant Punch (Marca, Sociedad, Momentos y Atención). No confundir con la serie de televisión del mismo nombre.
 
-## Secciones
+## Servicios
+- [Estrategia & Negocios](https://theboys.cl/servicios/estrategia-de-negocio/): estrategias con objetivos claros y medibles.
+- [Creatividad & Campañas](https://theboys.cl/servicios/creatividad-publicitaria/): ideas y campañas pensadas para cada canal.
+- [Construcción de marcas](https://theboys.cl/servicios/branding-y-diseno/): posicionamiento, personalidad e identidad visual.
+- [Medios & Analítica](https://theboys.cl/servicios/medios-y-analitica/): planificación, gestión y optimización de campañas.
+- [Experiencias digitales](https://theboys.cl/servicios/desarrollo-web-y-digital/): sitios web, plataformas interactivas, juegos e IA.
+- [Personas & Talento](https://theboys.cl/servicios/employer-branding-y-comunicacion-interna/): selección, capacitación, clima y comunicación interna con recursos humanos.
 
-- [Inicio](https://theboys.cl/): presentación de la agencia y su posicionamiento.
-- [Servicios](https://theboys.cl/servicios/): índice de servicios, cada uno con su página:
-  - [Creatividad publicitaria](https://theboys.cl/servicios/creatividad-publicitaria/)
-  - [Estrategia de negocio y marketing](https://theboys.cl/servicios/estrategia-de-negocio/)
-  - [Neurociencia aplicada y pretest de campañas con Brave Lab](https://theboys.cl/servicios/neurociencia-aplicada/): eye tracking, facial coding, tests de asociación implícita, UX y modelos predictivos; único laboratorio propio de este tipo en una agencia en Chile.
-  - [Branding y diseño de marca](https://theboys.cl/servicios/branding-y-diseno/)
-  - [Planificación de medios y analítica](https://theboys.cl/servicios/medios-y-analitica/)
-  - [Experiencia de cliente y de marca](https://theboys.cl/servicios/experiencia-de-cliente/)
-  - [Desarrollo web y soluciones digitales](https://theboys.cl/servicios/desarrollo-web-y-digital/)
-  - [Employer branding y comunicación interna](https://theboys.cl/servicios/employer-branding-y-comunicacion-interna/)
-- [Nosotros](https://theboys.cl/nosotros/): fundadores, forma de trabajo (Relevant Punch) y Brave Lab.
-- [Guías](https://theboys.cl/blog/): artículos prácticos, por ejemplo [cómo hacer un pretest de campaña](https://theboys.cl/blog/como-hacer-un-pretest-de-campana/).
-- [Clientes](https://theboys.cl/#clientes): marcas con las que ha trabajado la agencia, entre ellas CMPC, Correos Chile, Candelaria (Lundin Mining), Paris (Cencosud), Adidas, McDonald's, Banco Falabella, Visa, BMW, Movistar, Gobierno de Chile y Sanofi.
-- [Preguntas frecuentes](https://theboys.cl/#faq): tipos de trabajo, alcance geográfico y cómo iniciar un proyecto.
-- [Contacto](https://theboys.cl/contacto/): datos de los fundadores, WhatsApp y dirección.
-- [Privacidad y cookies](https://theboys.cl/privacidad/): política de privacidad del sitio.
-
-## Equipo fundador
-
-- José Tomás Wachtendorff, Founder & Chief Strategy Officer — [josetomas@theboys.cl](mailto:josetomas@theboys.cl)
-- Miguel Ángel Barahona, Founder & Chief Creative Officer — [miguelangel@theboys.cl](mailto:miguelangel@theboys.cl)
+## Más
+- [Nosotros](https://theboys.cl/nosotros/): fundadores y forma de trabajo.
+- [Guías](https://theboys.cl/blog/): artículos prácticos.
+- [Experiencia en marcas](https://theboys.cl/#clientes): trayectoria del equipo con marcas como CMPC, Correos Chile, Candelaria (Lundin Mining), Paris (Cencosud), Carozzi, Cruz Verde, Banco Falabella y BMW.
+- [Preguntas frecuentes](https://theboys.cl/#faq)
+- [Contacto](https://theboys.cl/contacto/): formulario para cotizar o invitar a licitaciones y RFP, WhatsApp +56 9 8219 0769, contacto@theboys.cl.
+- [Privacidad](https://theboys.cl/privacidad/)
